@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Backstube Lernapp</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#ffcf3f">
+<link rel="icon" href="icon.svg"><link rel="manifest" href="manifest.webmanifest">
+<style>
+@font-face{font-family:Gabarito;src:url(gabarito.woff2) format("woff2");font-weight:400 900;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#ffcf3f,#2b0f20);--ink:light-dark(#3a1228,#ffeec2);--card:light-dark(#fff,#431a33);--pink:light-dark(#cf1652,#ff6f9c);--onpink:light-dark(#fff,#2b0f20);--line:light-dark(#e9d3dc,#6d3a57);--ok:light-dark(#1c7a3e,#7fdc9b);--okbg:light-dark(#dff5e4,#1d4430);--nobg:light-dark(#ffe1ea,#5c1734);--glass:light-dark(#fff3cc,#3a1730);--shelf:light-dark(#3a1228,#a8698a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Gabarito,"Trebuchet MS",system-ui,sans-serif;overflow-x:clip}
+[hidden]{display:none!important}
+main{max-width:1040px;margin:auto;padding:20px 16px 48px}
+h1{font-size:clamp(32px,8vw,48px);line-height:1.05;margin:0 0 6px;font-weight:800;text-wrap:balance}
+h2{font-size:24px;line-height:1.15;margin:0 0 12px;font-weight:800}
+p{margin:0 0 12px}
+button,input{font:inherit;color:inherit}
+button{min-height:48px;border:0;border-radius:14px;padding:10px 18px;font-weight:600;cursor:pointer;background:var(--card);color:var(--ink)}
+button.go{background:var(--pink);color:var(--onpink);font-weight:800;font-size:20px;min-height:60px;width:100%}
+button.line{background:none;border:2px solid var(--ink)}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+#home{display:grid;gap:26px}
+.top{display:grid;gap:20px}
+.acts{display:grid;gap:10px;margin-top:14px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.case{border-radius:18px;overflow:hidden;background:var(--glass)}
+.awn{height:44px;background:repeating-linear-gradient(90deg,#cf1652 0 34px,#fff 34px 68px);-webkit-mask:radial-gradient(circle at 17px 26px,#000 17px,#0000 17.5px) 0 0/34px 100%,linear-gradient(#000 0 0) 0 0/100% 27px no-repeat;mask:radial-gradient(circle at 17px 26px,#000 17px,#0000 17.5px) 0 0/34px 100%,linear-gradient(#000 0 0) 0 0/100% 27px no-repeat}
+.shelf{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:12px 10px 0;border-bottom:7px solid var(--shelf)}
+.it{position:relative;display:block}
+.it svg{display:block;width:100%}
+.it.no svg{filter:brightness(0);opacity:.13}
+:root[data-theme=dark] .it.no svg{filter:brightness(0) invert(1)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .it.no svg{filter:brightness(0) invert(1)}}
+.it.next{border-radius:12px;box-shadow:inset 0 0 0 3px var(--pink)}
+.it b{position:absolute;right:0;top:0;background:var(--pink);color:var(--onpink);border-radius:9px;font-size:13px;line-height:1;padding:4px 6px}
+.it b.gold{background:#ffcf3f;color:#3a1228;box-shadow:0 0 0 2px #3a1228}
+.foot{padding:12px 14px;font-weight:600}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center}
+.week span{border-radius:12px;padding:8px 0;background:var(--card);font-weight:600}
+.week .on{background:var(--pink);color:var(--onpink)}
+.week .now{box-shadow:0 0 0 3px var(--ink)}
+.tops{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+.tops button{display:grid;grid-template-columns:1fr auto;gap:8px;text-align:left;padding:14px 16px}
+.bar{grid-column:1/-1;height:10px;border-radius:5px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--pink)}
+.box{background:var(--card);border-radius:18px;padding:18px}
+.box ul,.box ol{margin:8px 0 0;padding-left:22px}
+summary{font-weight:800;cursor:pointer;min-height:32px;font-size:19px}
+input{min-height:48px;border:2px solid var(--ink);border-radius:12px;background:var(--card);padding:8px 12px;font-size:18px;max-width:100%}
+#run{max-width:640px;margin:auto}
+.head{display:flex;gap:12px;align-items:center;margin-bottom:18px}
+.head .bar{flex:1;height:14px;border-radius:7px;background:var(--card)}
+.q{font-size:23px;line-height:1.25;font-weight:800;margin:0 0 6px;text-wrap:pretty}
+.hint{margin:0 0 14px}
+.opts{display:grid;gap:10px;margin-bottom:16px}
+.opts button{text-align:left;display:grid;grid-template-columns:26px 1fr;gap:12px;align-items:center;border:3px solid transparent;padding:12px 14px;line-height:1.35;font-weight:400;opacity:1}
+.opts button::before{content:"";width:24px;height:24px;border:2.5px solid var(--ink);border-radius:7px;display:grid;place-items:center;font-weight:800;line-height:1}
+.opts [aria-pressed=true]{border-color:var(--ink)}
+.opts [aria-pressed=true]::before{content:"✕"}
+.opts .r{background:var(--okbg);border-color:var(--ok)}
+.opts .f{background:var(--nobg);border-color:var(--pink)}
+.ans{display:flex;gap:10px;align-items:center;margin-bottom:16px}
+.ans input{flex:1;font-size:24px}
+.fb{border-radius:16px;padding:16px;margin-bottom:16px;background:var(--card)}
+.fb.good{background:var(--okbg)}.fb.bad{background:var(--nobg)}
+.fb b{font-size:19px}.fb p{margin:4px 0 0}
+.fb ul{margin:6px 0 0;padding-left:22px}
+.rate{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.rate button{padding:10px 4px}
+#end{max-width:640px;margin:auto}
+#end .fb{text-align:left}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+dialog{border:0;border-radius:20px;background:var(--card);color:var(--ink);padding:24px;max-width:min(400px,90vw)}
+dialog::backdrop{background:#2b0f20cc}
+@media(min-width:760px){.top{grid-template-columns:1fr 1.15fr;align-items:center;gap:36px}.low{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}}
+.low{display:grid;gap:16px}
+#login,#weak{max-width:560px;margin:auto}#lf{display:grid;gap:10px;margin:18px 0 28px}
+small{display:block;font-size:14px;font-weight:400}
+.who{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.got{display:flex;align-items:center;gap:14px;background:var(--glass);border-radius:16px;padding:8px 16px;margin-bottom:16px}.got svg{width:84px;flex:none}
+.star{width:100%;margin-top:12px;background:none;border:2px solid var(--ink)}.star[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#weak h1{margin-top:16px}#wL{margin-top:18px}.wk{display:flex;gap:12px;align-items:center;justify-content:space-between}.wk b{font-size:17px;line-height:1.3}.wk button{flex:none;border:2px solid var(--line)}
+#exam{max-width:640px;margin:auto}#exam .head{justify-content:space-between}
+.sticky{position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:2}
+textarea{width:100%;font:inherit;color:inherit;background:var(--card);border:2px solid var(--ink);border-radius:12px;padding:12px;margin-bottom:14px;resize:vertical}
+#exam h2:not(.q){margin-top:28px}#eN{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:8px}#eN button{padding:0}
+#eN .full{background:var(--ink);color:var(--bg)}#eN [aria-current]{box-shadow:0 0 0 4px var(--pink)}
+.big{font-size:26px;font-weight:800;position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:2}
+.mine{white-space:pre-wrap;overflow-wrap:anywhere;border-left:0;background:var(--glass);border-radius:10px;padding:10px 12px}
+.tk{display:grid;grid-template-columns:26px 1fr;gap:12px;align-items:center;min-height:44px}.tk input{width:24px;height:24px;min-height:0;accent-color:var(--pink)}
+.dat{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+</style></head><body><main>
+
+<section id="login" hidden>
+ <h1>Backstube Lernapp</h1>
+ <p>Melde dich mit deinem Namen an. Name und Fortschritt bleiben nur auf diesem Gerät.</p>
+ <form id="lf"><label for="nm">Dein Name</label><input id="nm" autocomplete="given-name" maxlength="30" required><button class="go">Anmelden</button></form>
+ <h2 id="knownT" hidden>Schon angemeldet gewesen</h2><div class="acts" id="known"></div>
+</section>
+<section id="home" hidden>
+ <div class="top">
+  <div>
+   <h1 id="hi">Hallo</h1>
+   <p id="sub"></p>
+   <div class="acts">
+    <button class="go" id="bGo">Lernen</button>
+    <div class="two"><button id="bWeak">Schwieriges</button><button id="bExam">Probeprüfung</button></div>
+   </div>
+  </div>
+  <div class="case"><div class="awn"></div><div id="shelves"></div><div class="foot" id="next"></div></div>
+ </div>
+ <div><h2 id="weekT">Diese Woche</h2><div class="week" id="week"></div></div>
+ <div><h2>Einzelnes Thema üben</h2><div class="tops" id="tops"></div></div>
+ <div class="low">
+  <div class="box"><h2>Prüfungstermin</h2><p id="exT"></p><label for="exD">Datum eintragen</label><br><input type="date" id="exD"></div>
+  <div class="box"><h2>Deine Probeprüfungen</h2><ul id="hist"></ul></div>
+ </div>
+ <div class="box"><h2>Deine Daten</h2><p>Name und Fortschritt liegen nur in diesem Browser. Niemand sonst kann sie sehen. Wenn du die Browserdaten löschst, sind sie weg. Mit einer Sicherung kannst du sie zurückholen.</p>
+  <p id="stat" role="status"></p><input type="file" id="fi" accept=".json,application/json" hidden>
+  <div class="dat"><button class="line" id="bSi">Sicherung speichern</button><button class="line" id="bLa">Sicherung laden</button><button class="line" id="bLo">Abmelden</button><button class="line" id="bDel">Meine Daten löschen</button></div></div>
+</section>
+<section id="run" hidden>
+ <div class="head"><button id="bOut">Beenden</button><div class="bar"><i id="pb"></i></div><span id="pn"></span></div>
+ <div id="card"></div>
+</section>
+<section id="weak" hidden>
+ <button id="wB">Zurück</button><h1>Schwieriges</h1><p id="wT"></p>
+ <button class="go" id="wGo">Nur diese üben</button><div id="wL"></div>
+</section>
+<section id="exam" hidden>
+ <div class="head sticky"><button id="eB">Startseite</button><b id="eT"></b><button id="eA">Abgeben</button></div>
+ <div id="eC"></div><h2>Übersicht</h2><p id="eO"></p><div id="eN"></div>
+</section>
+<section id="end" hidden></section>
+<dialog id="intro"><h2>Probeprüfung</h2><p>35 Aufgaben, 100 Punkte, 150 Minuten. Teil A zum Ankreuzen, Teil B zum Schreiben und Rechnen.</p><p>Wie in echt: keine Hilfen, und die Zeit läuft weiter, auch wenn du die App schließt. Lösungen siehst du erst nach dem Abgeben.</p><div class="acts"><button class="go" id="iY">Prüfung starten</button><button class="line" id="iN">Noch nicht</button></div></dialog>
+<dialog id="ask"><h2>Wirklich abgeben?</h2><p id="askT"></p><div class="acts"><button class="go" id="aY">Abgeben</button><button class="line" id="aN">Weiter schreiben</button></div></dialog>
+<section id="zu" hidden><h1>Backstube Lernapp</h1><p id="zuT">Öffne bitte den vollständigen Link, den du bekommen hast.</p></section>
+<dialog id="del"><h2>Alles löschen?</h2><p>Dein Name und dein ganzer Fortschritt werden von diesem Gerät entfernt.</p><div class="acts"><button class="go" id="dY">Löschen</button><button class="line" id="dN">Behalten</button></div></dialog>
+</main>
+<script src="lader.js"></script>
+</body></html>
