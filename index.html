@@ -93,6 +93,11 @@ textarea{width:100%;font:inherit;color:inherit;background:var(--card);border:2px
 .big{font-size:26px;font-weight:800;position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:2}
 .mine{white-space:pre-wrap;overflow-wrap:anywhere;border-left:0;background:var(--glass);border-radius:10px;padding:10px 12px}
 .tk{display:grid;grid-template-columns:26px 1fr;gap:12px;align-items:center;min-height:44px}.tk input{width:24px;height:24px;min-height:0;accent-color:var(--pink)}
+.ex{border:2px solid var(--line)}.ex dl{margin:12px 0 0}.ex dt{font-weight:800}.ex dd{margin:0 0 8px}.ex h3{font-size:19px;margin:14px 0 6px}
+.hilf{margin:12px 0 16px}.hilf button{border:2px solid var(--ink);background:none;padding:8px 10px;line-height:1.2}.hilf button:only-child{grid-column:1/-1}
+#end details{margin-top:10px}#end summary{font-size:17px;padding:10px 0}
+#own{max-width:640px;margin:auto}#own h1{margin-top:16px}#oF{display:grid;gap:8px;margin-bottom:28px}#oF textarea{margin-bottom:8px}#oF fieldset{border:0;padding:0;margin:0 0 10px}#oF legend,#oF label:not(.tk){font-weight:800;padding:0}
+#oT{display:grid;gap:0 14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr))}.ow .two{margin-top:12px}.ow button{border:2px solid var(--line)}.ow b{overflow-wrap:anywhere}
 .dat{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
 </style></head><body><main>
 
@@ -116,6 +121,7 @@ textarea{width:100%;font:inherit;color:inherit;background:var(--card);border:2px
  </div>
  <div><h2 id="weekT">Diese Woche</h2><div class="week" id="week"></div></div>
  <div><h2>Einzelnes Thema üben</h2><div class="tops" id="tops"></div></div>
+ <div class="box"><h2>Eigene Aufgaben</h2><p id="oN"></p><div class="dat"><button class="line" id="bNeu">Aufgabe hinzufügen</button><button class="line" id="bOwn">Meine Aufgaben ansehen</button></div></div>
  <div class="low">
   <div class="box"><h2>Prüfungstermin</h2><p id="exT"></p><label for="exD">Datum eintragen</label><br><input type="date" id="exD"></div>
   <div class="box"><h2>Deine Probeprüfungen</h2><ul id="hist"></ul></div>
@@ -131,6 +137,17 @@ textarea{width:100%;font:inherit;color:inherit;background:var(--card);border:2px
 <section id="weak" hidden>
  <button id="wB">Zurück</button><h1>Schwieriges</h1><p id="wT"></p>
  <button class="go" id="wGo">Nur diese üben</button><div id="wL"></div>
+</section>
+<section id="own" hidden>
+ <button id="oB">Zurück</button><h1 id="oH">Eigene Aufgabe</h1>
+ <form id="oF">
+  <label for="oQ">Frage</label><textarea id="oQ" rows="3" maxlength="500" required></textarea>
+  <label for="oA">Antwort, jeden Punkt in eine neue Zeile</label><textarea id="oA" rows="4" maxlength="1500" required></textarea>
+  <label for="oE">Erklärung, wenn du magst</label><textarea id="oE" rows="3" maxlength="1500"></textarea>
+  <fieldset><legend>In welchen Themen soll sie vorkommen?</legend><div id="oT"></div></fieldset>
+  <button class="go" id="oS">Speichern</button><button type="button" class="line" id="oX" hidden>Abbrechen</button><p id="oM" role="status"></p>
+ </form>
+ <h2 id="oL2">Deine Aufgaben</h2><div id="oL"></div>
 </section>
 <section id="exam" hidden>
  <div class="head sticky"><button id="eB">Startseite</button><b id="eT"></b><button id="eA">Abgeben</button></div>
